@@ -1,0 +1,87 @@
+# =========================
+# Binance
+# =========================
+BINANCE_ACCESS_KEY="YOUR_BINANCE_ACCESS_KEY"
+BINANCE_SECRET_KEY="YOUR_BINANCE_SECRET_KEY"
+BINANCE_TESTNET=false
+
+# =========================
+# Trading
+# =========================
+BINANCE_SYMBOL=BTCUSDT
+BINANCE_LEVERAGE=5
+MARGIN_TYPE=ISOLATED
+POSITION_SIZE_FRACTION=0.50
+
+DRY_RUN=false
+RUN_MODE=loop
+RUN_ON_START=false
+
+MIN_CONFIDENCE=0.80
+MIN_RR=1.8
+SCHEDULE_BUFFER_SEC=8
+
+# =========================
+# OpenAI / News
+# =========================
+OPENAI_API_KEY="YOUR_OPENAI_API_KEY"
+OPENAI_MODEL=gpt-5.4
+
+NEWS_FILTER_ENABLED=true
+NEWS_REFRESH_MINUTES=15
+
+# =========================
+# Main Telegram
+# market briefing / trade alerts / periodic notice
+# =========================
+TELEGRAM_MAIN_ENABLED=true
+TELEGRAM_MAIN_BOT_TOKEN="YOUR_MAIN_TELEGRAM_BOT_TOKEN"
+TELEGRAM_MAIN_CHAT_ID="YOUR_MAIN_TELEGRAM_CHAT_ID"
+TELEGRAM_MAIN_SEND_STARTUP=false
+TELEGRAM_MAIN_SEND_CYCLE=true
+TELEGRAM_MAIN_SEND_ERRORS=true
+TELEGRAM_MAIN_DISABLE_WEB_PREVIEW=true
+TELEGRAM_MAIN_MESSAGE_LANGUAGE=both
+
+# 30분 공지사항 자동 전송
+TELEGRAM_MAIN_SEND_NOTICE=true
+TELEGRAM_NOTICE_INTERVAL_MINUTES=30
+
+# =========================
+# Private Telegram
+# weekly report / stop-loss postmortem / private errors
+# =========================
+TELEGRAM_PRIVATE_ENABLED=true
+TELEGRAM_PRIVATE_BOT_TOKEN="YOUR_PRIVATE_TELEGRAM_BOT_TOKEN"
+TELEGRAM_PRIVATE_CHAT_ID="YOUR_PRIVATE_TELEGRAM_CHAT_ID"
+TELEGRAM_PRIVATE_SEND_STARTUP=false
+TELEGRAM_PRIVATE_SEND_CYCLE=false
+TELEGRAM_PRIVATE_SEND_ERRORS=true
+TELEGRAM_PRIVATE_SEND_WEEKLY_REPORT=true
+TELEGRAM_PRIVATE_SEND_STOPLOSS_POSTMORTEM=true
+TELEGRAM_PRIVATE_DISABLE_WEB_PREVIEW=true
+TELEGRAM_PRIVATE_MESSAGE_LANGUAGE=kr
+
+# =========================
+# Weekly report schedule
+# 0=Monday ... 6=Sunday
+# =========================
+WEEKLY_REPORT_WEEKDAY=0
+WEEKLY_REPORT_HOUR=9
+WEEKLY_REPORT_MINUTE=5
+WEEKLY_REPORT_LOOKBACK_DAYS=7
+WEEKLY_REPORT_TIMEZONE=Asia/Seoul
+
+# =========================
+# Optional paths
+# =========================
+# DB_PATH=/home/ubuntu/binance_openai_auto_bot/bot_state.db
+# LOG_PATH=/home/ubuntu/binance_openai_auto_bot/trade_bot_log.jsonl
+
+# =========================
+# Strategy notes
+# =========================
+# Main trigger: 15m
+# Confirmation: 1h
+# Higher timeframe: 4h / 1d
+# Bollinger Band: length 20, stddev 2.5
